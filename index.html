@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>RAZA GAME STORE</title>
+<style>
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#172238;--text:#f4f7ff;--muted:#9ba9c2;--cyan:#45e4ff;--purple:#9b78ff;--line:#26344d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#252052 0,transparent 32%),radial-gradient(circle at 0 25%,#10334a 0,transparent 28%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+header{max-width:1120px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;color:#07101c;font-size:23px;box-shadow:0 0 24px #45e4ff55}
+.brand span{font-size:19px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;margin-top:3px}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;cursor:pointer;color:#06111b;background:linear-gradient(110deg,var(--cyan),#8f9bff);box-shadow:0 7px 24px #45e4ff22}.btn.secondary{background:#202d45;color:var(--text);box-shadow:none;border:1px solid var(--line)}
+main{max-width:1120px;margin:auto;padding:18px 20px 60px}.hero{padding:42px 28px;border:1px solid #34445f;border-radius:25px;background:linear-gradient(115deg,#14263bdf,#211a42df);position:relative;overflow:hidden}.hero:after{content:"🎮";position:absolute;right:6%;top:15px;font-size:115px;opacity:.13;transform:rotate(-14deg)}
+.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:3px}.hero h1{font-size:clamp(32px,6vw,55px);line-height:1.04;margin:12px 0}.hero p{color:#bdc8db;max-width:560px;line-height:1.6;margin:0 0 22px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:13px}.stats b{color:white;font-size:17px;display:block;margin-bottom:3px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:34px 0 16px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:17px}.search{flex:1;min-width:190px;background:#111a2b;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:white;font-size:14px;outline:none}.search:focus{border-color:var(--cyan)}
+.filters{display:flex;gap:7px;flex-wrap:wrap}.chip{background:#111a2b;color:#b8c5da;border:1px solid var(--line);border-radius:99px;padding:10px 13px;cursor:pointer}.chip.active{background:#18364a;color:var(--cyan);border-color:#27718b}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.game{background:linear-gradient(160deg,#17243a,#101827);border:1px solid var(--line);border-radius:18px;overflow:hidden;min-width:0}.cover{height:145px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#173e50,#33245b);position:relative}.cover .tag{position:absolute;top:12px;left:12px;background:#08111dcc;border:1px solid #ffffff22;border-radius:8px;padding:5px 8px;font-size:10px;color:#c9f8ff;font-weight:800}.game-body{padding:15px}.game h3{margin:0 0 6px;font-size:17px}.game p{margin:0;color:var(--muted);font-size:12px;line-height:1.5;min-height:35px}.game-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px}.category{font-size:11px;color:#aab8d0}.download{padding:9px 12px;border-radius:9px;font-size:12px}
+.empty{padding:30px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px;grid-column:1/-1}
+.note{margin-top:25px;padding:15px 17px;border-radius:13px;border:1px solid #66562c;background:#2b2415;color:#e8d8a8;font-size:12px;line-height:1.6}
+footer{text-align:center;color:#7888a4;font-size:12px;padding:24px;border-top:1px solid #1c2940}
+dialog{width:min(460px,calc(100% - 28px));border:1px solid #34445f;border-radius:20px;background:#111a2b;color:white;padding:22px;box-shadow:0 20px 80px #0009}dialog::backdrop{background:#030711c9}dialog h2{margin:0 0 7px}dialog p{color:var(--muted);font-size:13px;line-height:1.5}.field{display:block;margin:14px 0}.field span{display:block;color:#b8c5da;font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1220;color:white}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:32px 20px}.hero:after{right:-8px;font-size:80px}}
+@media(max-width:480px){header{padding:16px}.brand span{font-size:16px}.grid{grid-template-columns:1fr}.cover{height:130px}.section-head{align-items:start;flex-direction:column}.hero p{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">R</div><div><span>RAZA GAME STORE</span><small>PLAY • DISCOVER • SHARE</small></div></div>
+  <button class="btn" id="topUpload">＋ Upload Game</button>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">WELCOME TO YOUR GAMING HUB</div>
+    <h1>Find your next<br>favorite game.</h1>
+    <p>Discover games, explore new adventures, and keep your gaming collection in one place.</p>
+    <div class="hero-actions"><button class="btn" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Explore Games ↓</button><button class="btn secondary" id="heroUpload">Upload a Game</button></div>
+    <div class="stats"><div><b id="gameCount">4</b>Games listed</div><div><b>Free</b>Community store</div><div><b>Mobile</b>Friendly design</div></div>
+  </section>
+  <section id="games">
+    <div class="section-head"><div><h2>Explore Games</h2><p>Pick a game and view its details.</p></div></div>
+    <div class="tools"><input id="search" class="search" placeholder="Search games..." aria-label="Search games"><div class="filters"><button class="chip active" data-filter="All">All</button><button class="chip" data-filter="Action">Action</button><button class="chip" data-filter="Adventure">Adventure</button><button class="chip" data-filter="Puzzle">Puzzle</button></div></div>
+    <div class="grid" id="gameGrid"></div>
+    <div class="note"><b>Important:</b> This first version stores games you add only in this browser. To let everyone upload and download the same games online, the website needs a shared storage/database service. Only upload games you created or have permission to share.</div>
+  </section>
+</main>
+<footer>© 2026 RAZA GAME STORE · Made for gamers</footer>
+<dialog id="uploadDialog">
+  <form id="uploadForm">
+    <h2>Upload a game</h2><p>Add a game file from your device. It will appear in this browser's game list.</p>
+    <label class="field"><span>Game name</span><input id="gameName" required maxlength="50" placeholder="Enter game name"></label>
+    <label class="field"><span>Category</span><select id="gameCategory"><option>Action</option><option>Adventure</option><option>Puzzle</option><option>Other</option></select></label>
+    <label class="field"><span>Short description</span><input id="gameDescription" maxlength="100" placeholder="Describe your game"></label>
+    <label class="field"><span>Game file</span><input id="gameFile" type="file" required></label>
+    <div class="dialog-actions"><button type="button" class="btn secondary" id="cancelUpload">Cancel</button><button class="btn" type="submit">Add Game</button></div>
+  </form>
+</dialog>
+<script>
+const games=[
+ {name:"Sky Battle",category:"Action",description:"Take to the skies in an exciting battle adventure.",emoji:"🚀",demo:true},
+ {name:"Mystery Island",category:"Adventure",description:"Explore a mysterious island and discover its secrets.",emoji:"🏝️",demo:true},
+ {name:"Neon Racer",category:"Action",description:"Race through a glowing futuristic city.",emoji:"🏎️",demo:true},
+ {name:"Brain Blocks",category:"Puzzle",description:"Solve clever challenges and train your brain.",emoji:"🧩",demo:true}
+];
+let filter="All";
+const grid=document.getElementById("gameGrid");
+function render(){
+ const term=document.getElementById("search").value.toLowerCase();
+ const shown=games.filter(g=>(filter==="All"||g.category===filter)&&g.name.toLowerCase().includes(term));
+ grid.innerHTML="";
+ document.getElementById("gameCount").textContent=games.length;
+ if(!shown.length){grid.innerHTML='<div class="empty">No games found. Try another search.</div>';return}
+ shown.forEach(g=>{
+  const card=document.createElement("article");card.className="game";
+  const cover=document.createElement("div");cover.className="cover";cover.textContent=g.emoji;
+  const tag=document.createElement("span");tag.className="tag";tag.textContent=g.demo?"FEATURED":"YOUR UPLOAD";cover.appendChild(tag);
+  const body=document.createElement("div");body.className="game-body";
+  const h=document.createElement("h3");h.textContent=g.name;
+  const p=document.createElement("p");p.textContent=g.description||"Game added to your collection.";
+  const foot=document.createElement("div");foot.className="game-foot";
+  const cat=document.createElement("span");cat.className="category";cat.textContent=g.category;
+  const btn=document.createElement("button");btn.className="btn download";btn.textContent=g.demo?"Details":"Download";
+  btn.addEventListener("click",()=>{if(g.demo){alert("This is a sample game card. Add your own game file using Upload Game.");}else{const a=document.createElement("a");a.href=g.url;a.download=g.fileName;a.click();}});
+  foot.append(cat,btn);body.append(h,p,foot);card.append(cover,body);grid.appendChild(card);
+ });
+}
+document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
+const dialog=document.getElementById("uploadDialog");
+function openDialog(){dialog.showModal()}
+document.getElementById("topUpload").onclick=openDialog;document.getElementById("heroUpload").onclick=openDialog;document.getElementById("cancelUpload").onclick=()=>dialog.close();
+document.getElementById("uploadForm").addEventListener("submit",e=>{
+ e.preventDefault();const file=document.getElementById("gameFile").files[0];if(!file)return;
+ const name=document.getElementById("gameName").value.trim();const category=document.getElementById("gameCategory").value;const description=document.getElementById("gameDescription").value.trim();
+ games.unshift({name,category,description,emoji:"🎮",url:URL.createObjectURL(file),fileName:file.name,demo:false});
+ document.getElementById("uploadForm").reset();dialog.close();filter="All";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render();
+});
+render();
+</script>
+</body>
+</html>
